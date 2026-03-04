@@ -3,41 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>د. مادح محمد جادو</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>الموجز العصبي الذكي | د. مادح جادو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        :root { --navy: #0a1628; --accent-teal: #00c9b1; --accent-gold: #d4a843; --white: #ffffff; }
-        body { font-family: 'Cairo', sans-serif; background: var(--navy); color: var(--white); text-align: center; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .container { max-width: 400px; width: 90%; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
-        .avatar-ring { width: 150px; height: 150px; margin: 0 auto 20px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-teal), var(--accent-gold)); padding: 4px; }
-        .avatar-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
-        .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
-        h1 { font-size: 24px; margin-bottom: 5px; }
-        .title { color: var(--accent-gold); font-size: 14px; margin-bottom: 20px; }
-        .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-        .social-link { background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; color: white; text-decoration: none; font-size: 12px; }
-        .clinic-card { background: rgba(0, 201, 177, 0.1); border-right: 4px solid var(--accent-teal); padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; text-decoration: none; color: white; border-radius: 5px; }
-        .whatsapp-btn { display: block; background: #25d366; color: white; text-decoration: none; padding: 15px; border-radius: 12px; font-weight: bold; margin-top: 15px; }
+        :root {
+            --navy: #0a1628; --teal: #00c9b1; --gold: #d4a843; --white: #ffffff; --bg: #f4f7f9; --card-bg: #ffffff; --text: #333;
+        }
+        /* الوضع الليلي التلقائي (Dark Mode) */
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #050a14; --card-bg: #111b2d; --text: #e0e0e0; --white: #1a2639; }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); transition: 0.3s; }
+
+        header { background: var(--navy); color: white; padding: 25px; text-align: center; border-bottom: 5px solid var(--gold); }
+        .clock-box { font-size: 14px; color: var(--teal); margin-top: 5px; font-weight: bold; }
+
+        /* شريط الأخبار المتحرك (News Ticker) */
+        .ticker-wrap { background: #eee; color: var(--navy); overflow: hidden; padding: 10px 0; font-size: 13px; font-weight: bold; }
+        .ticker { display: inline-block; white-space: nowrap; animation: ticker 30s linear infinite; }
+        @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+
+        /* قسم الآلات الحاسبة (Quick Tools) */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 30px; }
+        .tool-btn { background: var(--teal); color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 12px; text-align: center; transition: 0.3s; text-decoration: none; }
+        .tool-btn:hover { background: var(--navy); transform: scale(1.05); }
+
+        /* كروت المصادر والأخبار */
+        .news-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .card { background: var(--card-bg); border-radius: 15px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-right: 6px solid var(--teal); }
+        .source-label { font-size: 11px; background: rgba(0, 201, 177, 0.1); color: var(--teal); padding: 4px 10px; border-radius: 5px; font-weight: 900; }
+        .card h3 { margin: 15px 0 10px; font-size: 17px; color: var(--gold); }
+        .card p { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+
+        /* أزرار الأكشن الذكية */
+        .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-act { padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: bold; border: none; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 5px; transition: 0.2s; }
+        .btn-read { background: var(--navy); color: white; }
+        .btn-sum { background: var(--gold); color: var(--navy); }
+        .btn-wa { background: #25D366; color: white; }
+        .btn-pdf { background: #555; color: white; }
+
+        footer { text-align: center; padding: 40px; color: #777; font-size: 12px; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="avatar-ring">
-            <div class="avatar-inner">
-                <img src="https://raw.githubusercontent.com/DrMadeh/neuromorning/main/1767173976637.jpg" alt="د. مادح محمد جادو">
+
+<header>
+    <h1>🧠 رادار الأعصاب اليومي</h1>
+    <div id="cairo-clock" class="clock-box"></div>
+</header>
+
+<div class="ticker-wrap">
+    <div class="ticker">
+        📢 تنبيه: أحدث توصيات AAN للسكتة الدماغية متوفرة الآن .. 📝 متابعة مؤتمر NEJM السنوي للأعصاب 2026 .. 🔬 تحديثات أدوية MS لشهر مارس .. 💊 بروتوكول Epilepsy المحدث متاح الآن.
+    </div>
+</div>
+
+<div class="container">
+    <h2 style="margin-bottom: 15px; font-size: 20px;">🧮 أدوات إكلينيكية سريعة</h2>
+    <div class="tools-grid">
+        <a href="https://www.mdcalc.com/calc/103/nih-stroke-scale-score" target="_blank" class="tool-btn">NIHSS Score</a>
+        <a href="https://www.mdcalc.com/calc/64/glasgow-coma-scale-score" target="_blank" class="tool-btn">GCS Calculator</a>
+        <a href="https://www.mdcalc.com/calc/258/abcd2-score-tia" target="_blank" class="tool-btn">ABCD2 Score</a>
+        <a href="https://www.mdcalc.com/calc/10043/chadsvasc-score-atrial-fibrillation-stroke-risk" target="_blank" class="tool-btn">CHA₂DS₂-VASc</a>
+    </div>
+
+    <h2 style="margin-bottom: 15px; font-size: 20px;">🔬 مراجع ومصادر الـ 5 صباحاً</h2>
+    <div class="news-section">
+        <div class="card">
+            <span class="source-label">AAN GUIDELINES</span>
+            <h3>Practice Updates & Protocls</h3>
+            <p>الوصول المباشر لأدلة الممارسة السريرية من الأكاديمية الأمريكية للأعصاب.</p>
+            <div class="actions">
+                <a href="https://www.aan.com/Guidelines" class="btn-act btn-read">فتح</a>
+                <button onclick="summarize('AAN Guidelines')" class="btn-act btn-sum">تلخيص ✨</button>
+                <button onclick="share('AAN Guidelines')" class="btn-act btn-wa">واتساب</button>
+                <button onclick="window.print()" class="btn-act btn-pdf">PDF</button>
             </div>
         </div>
-        <h1>د. مادح محمد جادو</h1>
-        <div class="title">استشاري طب المخ والأعصاب والعمود الفقري</div>
-        <div class="social-grid">
-            <a href="https://facebook.com/share/1Ana4fLkYK" class="social-link">فيسبوك</a>
-            <a href="https://youtube.com/@DrMadehNeuro" class="social-link">يوتيوب</a>
-            <a href="https://tiktok.com/@drmadehneuro" class="social-link">تيك توك</a>
+
+        <div class="card" style="border-right-color: var(--gold);">
+            <span class="source-label">NEJM NEUROLOGY</span>
+            <h3>Latest Clinical Trials</h3>
+            <p>أحدث التجارب السريرية والأبحاث المحكمة المنشورة في New England Journal.</p>
+            <div class="actions">
+                <a href="https://www.nejm.org/neurology" class="btn-act btn-read">فتح</a>
+                <button onclick="summarize('NEJM Neurology')" class="btn-act btn-sum">تلخيص ✨</button>
+                <button onclick="share('NEJM Neurology')" class="btn-act btn-wa">واتساب</button>
+                <button onclick="window.print()" class="btn-act btn-pdf">PDF</button>
+            </div>
         </div>
-        <a href="tel:01096907111" class="clinic-card"><span>📍 المنصورة</span><strong>01096907111</strong></a>
-        <a href="tel:01096907444" class="clinic-card"><span>📍 بلقاس</span><strong>01096907444</strong></a>
-        <a href="tel:01006761235" class="clinic-card"><span>📍 ديسط</span><strong>01006761235</strong></a>
-        <a href="https://wa.me/201096907444" class="whatsapp-btn">💬 احجز كشف أونلاين (واتساب)</a>
+
+        <div class="card">
+            <span class="source-label">ILAE EPILEPSY</span>
+            <h3>Classification & Management</h3>
+            <p>المرجع العالمي لتصنيف نوبات الصرع وتحديثات بروتوكولات العلاج.</p>
+            <div class="actions">
+                <a href="https://www.ilae.org/guidelines" class="btn-act btn-read">فتح</a>
+                <button onclick="summarize('ILAE Epilepsy Guidelines')" class="btn-act btn-sum">تلخيص ✨</button>
+                <button onclick="share('ILAE Epilepsy')" class="btn-act btn-wa">واتساب</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="source-label">ECTRIMS / MS</span>
+            <h3>Neuro-immunology Updates</h3>
+            <p>تغطية شاملة لأمراض التصلب المتعدد وعلاجات الـ DMT الحديثة.</p>
+            <div class="actions">
+                <a href="https://www.ectrims.eu/guidelines/" class="btn-act btn-read">فتح</a>
+                <button onclick="summarize('MS Updates')" class="btn-act btn-sum">تلخيص ✨</button>
+                <button onclick="share('MS Neuro-immunology')" class="btn-act btn-wa">واتساب</button>
+            </div>
+        </div>
     </div>
+</div>
+
+<footer>
+    <p>د. مادح محمد جادو • منصة المعلومات العصبية الموحدة</p>
+    <p>تم التصميم ليعمل بكفاءة في تمام الساعة 5:00 صباحاً بتوقيت مصر</p>
+</footer>
+
+<script>
+    // ساعة القاهرة والتاريخ
+    function updateTime() {
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Africa/Cairo' };
+        document.getElementById('cairo-clock').innerText = new Date().toLocaleDateString('ar-EG', options);
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    // دالة المشاركة الذكية
+    function share(topic) {
+        const text = `دكتور مديح، إليك هذا التحديث الهام في موضوع ${topic}: `;
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text + window.location.href)}`, '_blank');
+    }
+
+    // دالة التلخيص باستخدام Gemini
+    function summarize(topic) {
+        const prompt = `أنا استشاري مخ وأعصاب، أريد ملخصاً طبياً دقيقاً ومحدثاً حول آخر التوصيات في موضوع: ${topic}`;
+        window.open(`https://gemini.google.com/app?prompt=${encodeURIComponent(prompt)}`, '_blank');
+    }
+</script>
+
 </body>
 </html>
